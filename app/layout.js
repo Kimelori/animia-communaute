@@ -19,7 +19,7 @@ export default async function Layout({ children }) {
           : (<><Link href="/connexion" className="btn">Connexion</Link><Link href="/inscription" className="btn pri">Créer un compte</Link></>)}
       </div></header>
       <main className="w">{children}</main>
-      <footer><div className="w"><span>© Animia · fonds d’écran animés pour Windows</span><span><Link href="/envoyer">Partager un fond</Link> · <Link href="/pro">Animia Pro</Link></span></div></footer>
+      <footer><div className="w"><span>© Animia · fonds d’écran animés pour Windows</span><span><Link href="/envoyer">Partager un fond</Link> · <Link href="/pro">Animia Pro</Link> · <Link href="/cgu">Conditions</Link> · <Link href="/confidentialite">Confidentialité</Link></span></div></footer>
     </body></html>
   );
 }
