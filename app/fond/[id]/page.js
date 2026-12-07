@@ -18,10 +18,11 @@ export default async function Fond({ params }) {
     <p className="mut">par <Link href={'/u/' + f.auteur} style={{ color: 'var(--a)' }}>{f.auteur}</Link> · {f.categorie} · ♥ {f.likes}{f.statut !== 'valide' && ' · en attente de validation'}</p>
     <div className="row" style={{ margin: '16px 0' }}>
       <form action="/api/like" method="post"><input type="hidden" name="id" value={f.id} /><button className="btn">{aime ? '♥ Retirer' : '♡ J’aime'}</button></form>
+      {!verrou && <a className="btn pri" href={f.image + (f.image.includes('?') ? '&' : '?') + 'download=1'} download>⬇ Télécharger l’image</a>}
     </div>
     <div className="panel">
       {verrou ? <>Ce fond est réservé aux membres Pro. <Link href="/pro" style={{ color: 'var(--a)' }}>Découvrir Pro</Link></>
-        : <>Dans Animia, ouvre la bibliothèque, rubrique <b>Communauté</b> : ce fond se télécharge en un clic et s’adapte avec tous les réglages du fluide.</>}
+        : <>Dans Animia, ouvre la bibliothèque, rubrique <b>Communauté</b> : ce fond s’installe en un clic, avec l’effet de fluide au curseur ajouté automatiquement (couleurs adaptées à l’image) et tous ses réglages. Le bouton ci-dessus télécharge seulement l’image brute.</>}
     </div>
   </div>);
 }
