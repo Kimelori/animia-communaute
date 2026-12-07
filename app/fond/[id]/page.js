@@ -23,7 +23,15 @@ export default async function Fond({ params }) {
     </div>
     <div className="panel">
       {verrou ? <>Ce fond est réservé aux membres Pro. <Link href="/pro" style={{ color: 'var(--a)' }}>Découvrir Pro</Link></>
-        : <>Clique sur <b>Installer dans Animia</b> : l’appli s’ouvre et applique ce fond tout de suite, avec l’effet de fluide au curseur ajouté automatiquement (couleurs adaptées à l’image) et tous ses réglages. Il faut avoir Animia installé sur ton PC (version à jour). Le bouton « Télécharger l’image » donne seulement l’image brute.</>}
+        : <>
+          <b>🚀 Installer dans Animia</b> : l’appli s’ouvre et applique ce fond tout de suite. En l’installant dans Animia, tu profites de tout :
+          <ul style={{ margin: '10px 0 10px 20px', padding: 0, lineHeight: 1.8 }}>
+            <li>l’effet de <b>fluide au curseur</b>, ajouté automatiquement (couleurs adaptées à l’image) ;</li>
+            <li><b>toutes les options de personnalisation</b> incluses : taille, force et rendu du fluide, parallaxe, animation du fond, vitesse, luminosité, qualité…</li>
+            <li>changement automatique de fond, favoris et pause sur batterie.</li>
+          </ul>
+          <span className="mut">Il faut avoir Animia installé sur ton PC (version à jour). Le bouton « Télécharger l’image » donne seulement l’image brute, sans aucun effet.</span>
+        </>}
     </div>
   </div>);
 }
