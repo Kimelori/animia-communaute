@@ -1,0 +1,2 @@
+export const CATS = ['Cyberpunk & néon', 'Rétro & synthwave', 'Gaming', 'Fantasy', 'Châteaux', 'Post-apo & ruines', 'Forêts sombres', 'Japon de nuit', 'Aurores', 'Volcans', 'Déserts', 'Nature', 'Espace', 'Ville', 'Mer & aventure', 'Anime & illustration', 'Autre'];
+export const MODES = [[4, 'Lumière vivante (conseillé)'], [0, 'Étoiles qui scintillent'], [1, 'Eau qui ondule'], [2, 'Aurore'], [3, 'Chaleur / lave']];
