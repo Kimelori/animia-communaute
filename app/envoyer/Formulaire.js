@@ -17,36 +17,37 @@ async function preparer(file) {
   return { blob, ap, dye: v, w: im.width, h: im.height };
 }
 
-export default function Formulaire({ cats, modes }) {
+export default function Formulaire({ cats, modes, L }) {
+  const tt = (s) => (L && L[s]) || s;
   const [msg, setMsg] = useState(null), [occ, setOcc] = useState(false), [apercu, setApercu] = useState('');
   async function envoi(e) {
     e.preventDefault(); setMsg(null);
     const f = new FormData(e.currentTarget), file = f.get('fichier');
-    if (!file || !file.size) return setMsg({ e: 'Choisis une image.' });
+    if (!file || !file.size) return setMsg({ e: tt('Choisis une image.') });
     setOcc(true);
     try {
       const p = await preparer(file);
-      if (p.w < 1280) { setOcc(false); return setMsg({ e: 'Image trop petite : 1280 px de large minimum (idéalement 1920 ou plus).' }); }
+      if (p.w < 1280) { setOcc(false); return setMsg({ e: tt('Image trop petite : 1280 px de large minimum (idéalement 1920 ou plus).') }); }
       const o = new FormData();
       ['nom', 'categorie', 'mo', 'droits'].forEach((k) => f.get(k) != null && o.append(k, f.get(k)));
       o.append('dye', JSON.stringify(p.dye)); o.append('image', p.blob, 'f.jpg'); o.append('apercu', p.ap, 'a.jpg');
       const r = await fetch('/api/envoyer', { method: 'POST', body: o });
       const j = await r.json().catch(() => ({ erreur: 'Erreur serveur.' }));
-      setMsg(j.ok ? { ok: 'Merci ! Ton fond est envoyé : il sera visible après validation.' } : { e: j.erreur });
+      setMsg(j.ok ? { ok: tt('Merci ! Ton fond est envoyé : il sera visible après validation.') } : { e: tt(j.erreur) });
       if (j.ok) { e.target.reset(); setApercu(''); }
-    } catch { setMsg({ e: 'Impossible de lire cette image.' }); }
+    } catch { setMsg({ e: tt('Impossible de lire cette image.') }); }
     setOcc(false);
   }
   return (
     <form className="f" onSubmit={envoi}>
       {msg?.e && <p className="err">{msg.e}</p>}{msg?.ok && <p className="okb">{msg.ok}</p>}
-      <label>Image (JPG, PNG ou WebP — 1920 px ou plus)<input type="file" name="fichier" accept="image/*" required onChange={(e) => setApercu(e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : '')} /></label>
+      <label>{tt('Image (JPG, PNG ou WebP — 1920 px ou plus)')}<input type="file" name="fichier" accept="image/*" required onChange={(e) => setApercu(e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : '')} /></label>
       {apercu && <img src={apercu} alt="" className="big" />}
-      <label>Titre<input name="nom" required minLength={3} maxLength={60} /></label>
-      <label>Catégorie<select name="categorie">{cats.map((c) => <option key={c}>{c}</option>)}</select></label>
-      <label>Effet d’animation<select name="mo">{modes.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
-      <label className="row"><input type="checkbox" name="droits" required /> Je certifie avoir les droits sur cette image (je l’ai créée ou j’ai l’autorisation) et j’autorise Animia à la distribuer dans l’appli.</label>
-      <button className="btn pri" disabled={occ}>{occ ? 'Envoi…' : 'Envoyer pour validation'}</button>
+      <label>{tt('Titre')}<input name="nom" required minLength={3} maxLength={60} /></label>
+      <label>{tt('Catégorie')}<select name="categorie">{cats.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+      <label>{tt('Effet d’animation')}<select name="mo">{modes.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+      <label className="row"><input type="checkbox" name="droits" required /> {tt('Je certifie avoir les droits sur cette image (je l’ai créée ou j’ai l’autorisation) et j’autorise Animia à la distribuer dans l’appli.')}</label>
+      <button className="btn pri" disabled={occ}>{occ ? tt('Envoi…') : tt('Envoyer pour validation')}</button>
     </form>
   );
 }
