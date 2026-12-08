@@ -2,6 +2,7 @@ import { put } from '@vercel/blob';
 import { db } from '@/lib/db';
 import { utilisateur } from '@/lib/auth';
 import { CATS } from '@/lib/cats';
+import { resoudre } from '@/lib/fluide';
 
 const MAX = 4 * 1024 * 1024;
 const jpeg = async (file) => {
@@ -25,12 +26,15 @@ export async function POST(req) {
   if (f.get('droits') !== 'on') return Response.json({ ok: false, erreur: 'Tu dois certifier avoir les droits sur cette image.' }, { status: 400 });
   const img = await jpeg(f.get('image')), ap = await jpeg(f.get('apercu'));
   if (!img || !ap) return Response.json({ ok: false, erreur: 'Image invalide ou trop lourde (4 Mo max, JPEG).' }, { status: 400 });
+  const codeFl = String(f.get('fluide') || '').trim();
+  const fluide = codeFl ? await resoudre(codeFl) : null;
+  if (codeFl && !fluide) return Response.json({ ok: false, erreur: 'Code de fluide introuvable : copie-le depuis Animia (réglages du fond → Fluide → Copier).' }, { status: 400 });
   const q = await db();
   const n = await q`SELECT count(*)::int AS n FROM fonds WHERE user_id = ${u.id} AND statut = 'attente'`;
   if (n[0].n >= 10) return Response.json({ ok: false, erreur: 'Tu as déjà 10 images en attente de validation.' }, { status: 429 });
   const id = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
   const a = await put(`fonds/${id}.jpg`, img, { access: 'public', contentType: 'image/jpeg', addRandomSuffix: true });
   const b = await put(`apercus/${id}.jpg`, ap, { access: 'public', contentType: 'image/jpeg', addRandomSuffix: true });
-  await q`INSERT INTO fonds (id, user_id, nom, categorie, image, apercu, mo, dye, taille) VALUES (${id}, ${u.id}, ${nom}, ${cat}, ${a.url}, ${b.url}, ${mo}, ${JSON.stringify(dye)}, ${img.length})`;
+  await q`INSERT INTO fonds (id, user_id, nom, categorie, image, apercu, mo, dye, taille, fluide) VALUES (${id}, ${u.id}, ${nom}, ${cat}, ${a.url}, ${b.url}, ${mo}, ${JSON.stringify(dye)}, ${img.length}, ${fluide ? JSON.stringify(fluide) : null})`;
   return Response.json({ ok: true, id });
 }

@@ -29,7 +29,7 @@ export default function Formulaire({ cats, modes, L }) {
       const p = await preparer(file);
       if (p.w < 1280) { setOcc(false); return setMsg({ e: tt('Image trop petite : 1280 px de large minimum (idéalement 1920 ou plus).') }); }
       const o = new FormData();
-      ['nom', 'categorie', 'mo', 'droits'].forEach((k) => f.get(k) != null && o.append(k, f.get(k)));
+      ['nom', 'categorie', 'mo', 'droits', 'fluide'].forEach((k) => f.get(k) != null && o.append(k, f.get(k)));
       o.append('dye', JSON.stringify(p.dye)); o.append('image', p.blob, 'f.jpg'); o.append('apercu', p.ap, 'a.jpg');
       const r = await fetch('/api/envoyer', { method: 'POST', body: o });
       const j = await r.json().catch(() => ({ erreur: 'Erreur serveur.' }));
@@ -46,6 +46,7 @@ export default function Formulaire({ cats, modes, L }) {
       <label>{tt('Titre')}<input name="nom" required minLength={3} maxLength={60} /></label>
       <label>{tt('Catégorie')}<select name="categorie">{cats.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
       <label>{tt('Effet d’animation')}<select name="mo">{modes.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+      <label>{tt('Code de fluide (facultatif)')}<input name="fluide" placeholder="4821" maxLength={40} style={{ maxWidth: 200 }} /><small className="mut">{tt('Dans Animia : réglages du fond → Fluide → « Copier mes réglages de fluide » : tu obtiens un code à 4 chiffres, à mettre ici. Les visiteurs pourront le copier avec ton fond.')}</small></label>
       <label className="row"><input type="checkbox" name="droits" required /> {tt('Je certifie avoir les droits sur cette image (je l’ai créée ou j’ai l’autorisation) et j’autorise Animia à la distribuer dans l’appli.')}</label>
       <button className="btn pri" disabled={occ}>{occ ? tt('Envoi…') : tt('Envoyer pour validation')}</button>
     </form>
