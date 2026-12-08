@@ -5,6 +5,7 @@ import { utilisateur } from '@/lib/auth';
 import { getT } from '@/lib/i18n';
 import { nettoyer, codePour } from '@/lib/fluide';
 import CopierFluide from './CopierFluide';
+import Supprimer from './Supprimer';
 export const dynamic = 'force-dynamic';
 
 export default async function Fond({ params }) {
@@ -25,6 +26,7 @@ export default async function Fond({ params }) {
       {!verrou && f.statut === 'valide' && <a className="btn pri" href={'animia://fond/' + f.id}>{t('🚀 Installer dans Animia')}</a>}
       <form action="/api/like" method="post"><input type="hidden" name="id" value={f.id} /><button className="btn">{aime ? t('♥ Retirer') : t('♡ J’aime')}</button></form>
       {!verrou && <a className="btn" href={f.image + (f.image.includes('?') ? '&' : '?') + 'download=1'} download>{t('⬇ Télécharger l’image')}</a>}
+      {u && (u.admin || u.nom === f.auteur) && <Supprimer id={f.id} L={{ bouton: t('🗑 Supprimer ce fond'), confirmer: t('Supprimer ce fond définitivement ?') }} />}
       {!verrou && codeFl && <CopierFluide code={codeFl} L={{ copier: t('📋 Copier le code de fluide') + ' ' + codeFl, ok: t('✓ Code copié !') }} />}
     </div>
     {!verrou && codeFl && <div className="panel"><b>{t('💧 Réglages de fluide inclus')}</b> : {t('le créateur a partagé son fluide avec ce fond. « Installer dans Animia » l’applique automatiquement. Avec le code de fluide, tu peux aussi l’appliquer à n’importe quel autre fond : dans Animia, ouvre les réglages du fond, rubrique Fluide, tape le code puis « Appliquer ce code ».')} <b>{codeFl}</b></div>}
