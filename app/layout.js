@@ -21,7 +21,7 @@ export default async function Layout({ children }) {
           : (<><Link href="/connexion" className="btn">{t('Connexion')}</Link><Link href="/inscription" className="btn pri">{t('Créer un compte')}</Link></>)}
       </div></header>
       <main className="w">{children}</main>
-      <footer><div className="w"><span>{t('© Animia · fonds d’écran animés pour Windows')}</span><span><Link href="/envoyer">{t('Partager un fond')}</Link> · <Link href="/pro">{t('Animia Pro')}</Link> · <Link href="/cgu">{t('Conditions')}</Link> · <Link href="/confidentialite">{t('Confidentialité')}</Link></span><span>{Object.keys(LANGS).map((k) => <a key={k} href={'/api/langue?l=' + k} style={{ marginRight: 12, color: k === lang ? 'var(--a)' : 'inherit' }}>{LANGS[k]}</a>)}</span></div></footer>
+      <footer><div className="w"><span>{t('© Animia · fonds d’écran animés pour Windows')}</span><span><Link href="/envoyer">{t('Partager un fond')}</Link> · <Link href="/pro">{t('Animia Pro')}</Link> · <Link href="/cgu">{t('Conditions')}</Link> · <Link href="/confidentialite">{t('Confidentialité')}</Link> · <a href="https://abolink.netlify.app" target="_blank" rel="noopener">{t('Abolink : suivi de tes abonnements')}</a> · <a href="https://orbit-kimel.netlify.app" target="_blank" rel="noopener">{t('Orbit : toutes mes applis')}</a></span><span>{Object.keys(LANGS).map((k) => <a key={k} href={'/api/langue?l=' + k} style={{ marginRight: 12, color: k === lang ? 'var(--a)' : 'inherit' }}>{LANGS[k]}</a>)}</span></div></footer>
     </body></html>
   );
 }
