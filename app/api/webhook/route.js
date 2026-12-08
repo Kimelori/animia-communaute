@@ -14,7 +14,7 @@ export async function POST(req) {
   if (ev.type === 'checkout.session.completed' && o.client_reference_id) {
     await q`UPDATE users SET pro = TRUE, stripe_client = ${String(o.customer || '')} WHERE id = ${Number(o.client_reference_id)}`;
   } else if (ev.type === 'customer.subscription.deleted' && o.customer) {
-    await q`UPDATE users SET pro = FALSE WHERE stripe_client = ${String(o.customer)} AND admin = FALSE`;
+    await q`UPDATE users SET pro = FALSE WHERE stripe_client = ${String(o.customer)} AND LOWER(email) <> LOWER(${process.env.ADMIN_EMAIL || ''})`;
   }
   return Response.json({ ok: true });
 }
