@@ -3,7 +3,7 @@ import { utilisateur } from '@/lib/auth';
 import { getT } from '@/lib/i18n';
 export const dynamic = 'force-dynamic';
 
-const AV = ['Personnalise absolument tout dans l’appli : thème, couleurs, polices, disposition, effets', 'Tous les réglages du fluide, de l’animation et de chaque fond, sans limite', 'Images personnelles illimitées (3 en gratuit)', 'Fonds Pro exclusifs de la communauté', 'Profil créateur Pro'];
+const AV = ['Personnalise absolument tout dans l’appli : thème, couleurs, polices, disposition, effets', 'Tous les réglages du fluide sur tes propres fonds d’écran : style, couleurs, viscosité, turbulence, vent, lueur, reflets, résolution… sans limite', 'Images personnelles illimitées (3 en gratuit)', 'Fonds Pro exclusifs de la communauté', 'Profil créateur Pro'];
 
 export default async function Pro({ searchParams }) {
   const sp = await searchParams, u = await utilisateur(), { t } = await getT();
