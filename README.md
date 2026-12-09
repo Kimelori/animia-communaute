@@ -1,62 +1,47 @@
-<div align="center">
+🇬🇧 [English](README.md) · 🇫🇷 [Français](README.fr.md) · 🇪🇸 [Español](README.es.md) · 🇩🇪 [Deutsch](README.de.md) · 🇮🇹 [Italiano](README.it.md) · 🇵🇹 [Português](README.pt.md)
 
-# 🌌 Animia — communauté
+# 🌌 Animia — community
 
-**Des fonds d'écran animés pour Windows, créés par la communauté, avec un fluide qui réagit à ta souris.**
+Animated wallpapers for Windows, made by the community, with a fluid effect that reacts to your mouse.
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Animia-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9PHMMGDKJ37F)
-[![Site](https://img.shields.io/badge/Site-communaut%C3%A9-34c759)](https://animia-communaute.vercel.app)
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
-![Langues](https://img.shields.io/badge/langues-FR%20·%20EN%20·%20ES%20·%20DE%20·%20IT%20·%20PT-30d5c8)
+## ✨ What it is
 
-</div>
+The community website of Animia, the app that turns your Windows desktop into an animated wallpaper. Members share their creations and the app downloads them in one click.
 
----
+- **🖼️ Public gallery** — Browse wallpapers by category, with previews and likes
+- **📤 Image upload** — Share your creations (JPEG), reviewed before publication
+- **💧 Fluid settings** — Copy a setting code from the app and share it
+- **👤 Accounts and profiles** — Your page, your wallpapers, your favorites
+- **⭐ Animia Pro** — Exclusive wallpapers and full customization
+- **🌍 6 languages** — French, English, Spanish, German, Italian, Portuguese
 
-## ✨ Ce que c'est
+## 🚀 Try Animia
 
-Le site de la communauté d'**Animia**, l'appli qui transforme ton bureau Windows en fond d'écran animé. Les membres y partagent leurs créations et l'appli les télécharge en un clic.
+Get Animia on the Microsoft Store — free.
 
-| | |
-|---|---|
-| 🖼️ **Galerie publique** | Parcours les fonds par catégorie, avec aperçu et likes |
-| 📤 **Envoi d'images** | Partage tes créations (JPEG), validées avant publication |
-| 💧 **Réglages de fluide** | Copie le code d'un réglage depuis l'appli et partage-le |
-| 👤 **Comptes et profils** | Ta page, tes fonds, tes favoris |
-| ⭐ **Animia Pro** | Fonds exclusifs et personnalisation complète |
-| 🌍 **6 langues** | Français, anglais, espagnol, allemand, italien, portugais |
+https://apps.microsoft.com/detail/9PHMMGDKJ37F
 
-## 🚀 Essayer Animia
+## 🛠️ Tech
 
-**[Télécharger Animia sur le Microsoft Store](https://apps.microsoft.com/detail/9PHMMGDKJ37F)**, gratuit.
+- Next.js (App Router), deployed on Vercel
+- Postgres (Neon) for accounts, wallpapers and likes
+- Vercel Blob for images
+- Stripe for the Pro plan (subscription, portal, webhook)
+- Signed sessions (JWT), hashed passwords (bcrypt), images checked server-side
 
-## 🛠️ Technique
+## 📦 Deployment (Vercel)
 
-- **Next.js** (App Router), déployé sur **Vercel**
-- **Postgres (Neon)** pour les comptes, fonds et likes
-- **Vercel Blob** pour les images
-- **Stripe** pour l'offre Pro (abonnement, portail, webhook)
-- Sessions signées (JWT), mots de passe hachés (bcrypt), images vérifiées côté serveur
+1. Put this folder on GitHub, then “Add New Project” on vercel.com.
+2. Storage tab: add Neon (Postgres) and Blob (DATABASE_URL and BLOB_READ_WRITE_TOKEN are created automatically).
+3. Environment variables: SESSION_SECRET (a long random phrase), ADMIN_EMAIL (your email), NEXT_PUBLIC_SITE_URL (the site address).
+4. Create your account on the site with that email: you will then see “Validation” in the menu.
+5. Pro payments (optional): recurring product on Stripe → STRIPE_SECRET_KEY, STRIPE_PRICE_ID; webhook to /api/webhook (events checkout.session.completed, customer.subscription.deleted) → STRIPE_WEBHOOK_SECRET.
 
-## 📦 Mise en ligne (Vercel)
+## 🔌 Connect the app
 
-1. Mets ce dossier sur GitHub, puis « Add New Project » sur vercel.com.
-2. Onglet Storage : ajoute Neon (Postgres) et Blob (les variables `DATABASE_URL` et `BLOB_READ_WRITE_TOKEN` se créent seules).
-3. Variables d'environnement : `SESSION_SECRET` (longue phrase au hasard), `ADMIN_EMAIL` (ton e-mail), `NEXT_PUBLIC_SITE_URL` (l'adresse du site).
-4. Crée ton compte sur le site avec cet e-mail : tu vois alors « Validation » dans le menu.
-5. Paiement Pro (optionnel) : produit récurrent sur Stripe → `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` ; webhook vers `/api/webhook` (évènements `checkout.session.completed`, `customer.subscription.deleted`) → `STRIPE_WEBHOOK_SECRET`.
-
-## 🔌 Brancher l'appli
-
-- Variable `ANIMIA_SITE=https://ton-site.vercel.app` : vérification des clés Pro.
-- Catalogue communauté : `https://ton-site.vercel.app/catalog/catalog.json` (les fonds Pro demandent `?cle=…`).
+- Variable ANIMIA_SITE=https://your-site.vercel.app: Pro key verification.
+- Community catalog: https://your-site.vercel.app/catalog/catalog.json (Pro wallpapers need ?cle=…).
 
 ---
 
-<div align="center">
-
-**English:** community website for **Animia**, an animated wallpaper app for Windows with a fluid effect that follows your mouse. [Get it on the Microsoft Store](https://apps.microsoft.com/detail/9PHMMGDKJ37F).
-
-Fait avec ❤️ par **KiMel** · [Orbit — toutes mes applis](https://orbit-kimel.netlify.app)
-
-</div>
+Made with ❤️ by KiMel · [Orbit](https://orbit-kimel.netlify.app) — all my apps
